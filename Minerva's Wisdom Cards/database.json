@@ -1,0 +1,20 @@
+{
+  "users": [],
+  "decks": [],
+  "cards": [],
+  "card_repetitions": [],
+  "review_history": [],
+  "user_achievements": [],
+  "groups": [],
+  "group_members": [],
+  "nextId": {
+    "users": 1,
+    "decks": 1,
+    "cards": 1,
+    "card_repetitions": 1,
+    "review_history": 1,
+    "user_achievements": 1,
+    "groups": 1,
+    "group_members": 1
+  }
+}

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minerva's Wisdom Cards</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Minerva's Wisdom Cards</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" id="home-link">Inicio</a></li>
+                <li><a href="#" id="decks-link">Mis Mazos</a></li>
+                <li><a href="#" id="create-link">Crear</a></li>
+                <li><a href="#" id="study-link">Estudiar</a></li>
+                <li><a href="#" id="stats-link">Estadísticas</a></li>
+                <li><a href="#" id="community-link">Comunidad</a></li>
+            </ul>
+            <div class="user-menu">
+                <div class="user-stats">
+                    <div class="user-level">
+                        <i class="fas fa-star user-level-icon"></i>
+                        <span id="user-level-display">Nivel 1</span>
+                    </div>
+                    <div class="user-points">
+                        <i class="fas fa-coins user-points-icon"></i>
+                        <span id="user-points-display">0</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección de Inicio -->
+        <section id="home-section" class="active-section">
+            <div class="hero">
+                <h2>Aprende de forma inteligente con Minerva's Wisdom Cards</h2>
+                <p>Crea, estudia y comparte flashcards multimedia con un sistema de repetición espaciada adaptativa.</p>
+                <button id="get-started-btn" onclick="app.showSection('create-section')">Comenzar Ahora</button>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-edit feature-icon"></i>
+                    <h3>Editor Drag-and-Drop</h3>
+                    <p>Combina texto, imágenes, audio y video en tarjetas interactivas.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-brain feature-icon"></i>
+                    <h3>Repetición Espaciada</h3>
+                    <p>Algoritmo inteligente que se adapta a tu ritmo de aprendizaje.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-trophy feature-icon"></i>
+                    <h3>Gamificación</h3>
+                    <p>Gana puntos, logros y compite con otros usuarios.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3>Analytics Personalizados</h3>
+                    <p>Visualiza tu progreso y áreas de mejora.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users feature-icon"></i>
+                    <h3>Modo Colaborativo</h3>
+                    <p>Crea y estudia en grupo con sincronización en tiempo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Mis Mazos -->
+        <section id="decks-section" class="hidden-section">
+            <h2>Mis Mazos de Tarjetas</h2>
+            <div class="deck-controls">
+                <button id="new-deck-btn">Nuevo Mazo</button>
+                <div class="search-bar">
+                    <input type="text" id="deck-search" placeholder="Buscar mazos...">
+                    <button id="deck-search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="deck-filter">
+                    <select id="deck-filter">
+                        <option value="all">Todos</option>
+                        <option value="recent">Recientes</option>
+                        <option value="favorite">Favoritos</option>
+                        <option value="shared">Compartidos</option>
+                    </select>
+                </div>
+            </div>
+            <div class="decks-container" id="decks-grid">
+                <!-- Los mazos se cargarán dinámicamente aquí -->
+                <div class="empty-state">
+                    <i class="fas fa-folder-open empty-icon"></i>
+                    <p>No tienes mazos de tarjetas aún. ¡Crea uno nuevo!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Creación de Tarjetas -->
+        <section id="create-section" class="hidden-section">
+            <h2>Editor de Tarjetas</h2>
+            <div class="editor-container">
+                <div class="deck-info">
+                    <input type="text" id="deck-title" placeholder="Título del mazo">
+                    <textarea id="deck-description" placeholder="Descripción del mazo"></textarea>
+                    <div class="deck-tags">
+                        <input type="text" id="deck-tag-input" placeholder="Añadir etiqueta...">
+                        <button id="add-tag-btn">+</button>
+                        <div id="tags-container">
+                            <!-- Las etiquetas se añadirán aquí -->
+                        </div>
+                    </div>
+                </div>
+                <div class="card-editor">
+                    <div class="card-preview">
+                        <div class="card-front" id="card-front-preview">
+                            <div class="card-content" id="front-content-preview">
+                                <!-- Contenido de la tarjeta (frente) -->
+                                <p>Frente de la tarjeta</p>
+                            </div>
+                        </div>
+                        <div class="card-back" id="card-back-preview">
+                            <div class="card-content" id="back-content-preview">
+                                <!-- Contenido de la tarjeta (reverso) -->
+                                <p>Reverso de la tarjeta</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="editor-tools">
+                        <div class="editor-tabs">
+                            <button class="tab-btn active" id="front-tab">Frente</button>
+                            <button class="tab-btn" id="back-tab">Reverso</button>
+                        </div>
+                        <div class="editor-panel" id="front-panel">
+                            <div class="toolbar">
+                                <button class="tool-btn" id="add-text-btn"><i class="fas fa-font"></i></button>
+                                <button class="tool-btn" id="add-image-btn"><i class="fas fa-image"></i></button>
+                                <button class="tool-btn" id="add-audio-btn"><i class="fas fa-volume-up"></i></button>
+                                <button class="tool-btn" id="add-video-btn"><i class="fas fa-video"></i></button>
+                                <button class="tool-btn" id="add-formula-btn"><i class="fas fa-square-root-alt"></i></button>
+                            </div>
+                            <div class="editor-content" id="front-editor">
+                                <!-- Área editable para el frente -->
+                                <div class="editable-area" contenteditable="true" id="front-editable">Frente de la tarjeta</div>
+                            </div>
+                        </div>
+                        <div class="editor-panel hidden" id="back-panel">
+                            <div class="toolbar">
+                                <button class="tool-btn" id="add-text-btn-back"><i class="fas fa-font"></i></button>
+                                <button class="tool-btn" id="add-image-btn-back"><i class="fas fa-image"></i></button>
+                                <button class="tool-btn" id="add-audio-btn-back"><i class="fas fa-volume-up"></i></button>
+                                <button class="tool-btn" id="add-video-btn-back"><i class="fas fa-video"></i></button>
+                                <button class="tool-btn" id="add-formula-btn-back"><i class="fas fa-square-root-alt"></i></button>
+                            </div>
+                            <div class="editor-content" id="back-editor">
+                                <!-- Área editable para el reverso -->
+                                <div class="editable-area" contenteditable="true" id="back-editable">Reverso de la tarjeta</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cards-list">
+                    <h3>Tarjetas</h3>
+                    <button id="add-card-btn">Nueva Tarjeta</button>
+                    <div id="cards-container">
+                        <!-- Las tarjetas se añadirán aquí -->
+                        <div class="card-item active">
+                            <span class="card-number">1</span>
+                            <div class="card-preview-mini">Frente de la tarjeta</div>
+                            <div class="card-actions">
+                                <button class="card-action-btn" id="edit-card-btn"><i class="fas fa-edit"></i></button>
+                                <button class="card-action-btn" id="delete-card-btn"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="editor-actions">
+                    <button id="save-deck-btn">Guardar Mazo</button>
+                    <button id="cancel-edit-btn">Cancelar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Estudio -->
+        <section id="study-section" class="hidden-section">
+            <h2>Sesión de Estudio</h2>
+            <div class="study-container">
+                <div class="study-header">
+                    <h3 id="study-deck-title">Título del Mazo</h3>
+                    <div class="study-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="study-progress-fill"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span id="cards-studied">0</span>/<span id="total-cards">0</span> tarjetas
+                        </div>
+                    </div>
+                    <div class="study-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="study-timer-display">00:00</span>
+                    </div>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="study-flashcard">
+                        <div class="flashcard-front" id="study-card-front">
+                            <!-- Contenido del frente de la tarjeta -->
+                        </div>
+                        <div class="flashcard-back" id="study-card-back">
+                            <!-- Contenido del reverso de la tarjeta -->
+                        </div>
+                    </div>
+                </div>
+                <div class="study-controls">
+                    <button id="flip-card-btn">Voltear</button>
+                    <div class="rating-buttons hidden" id="rating-buttons">
+                        <button class="rating-btn" data-rating="1">Difícil</button>
+                        <button class="rating-btn" data-rating="2">Bueno</button>
+                        <button class="rating-btn" data-rating="3">Fácil</button>
+                        <button class="rating-btn" data-rating="4">Perfecto</button>
+                    </div>
+                </div>
+                <div class="study-session-summary hidden" id="study-summary">
+                    <h3>Resumen de la Sesión</h3>
+                    <div class="summary-stats">
+                        <div class="summary-stat">
+                            <i class="fas fa-check"></i>
+                            <span>Tarjetas Estudiadas: </span>
+                            <span id="summary-cards-studied">0</span>
+                        </div>
+                        <div class="summary-stat">
+                            <i class="fas fa-clock"></i>
+                            <span>Tiempo Total: </span>
+                            <span id="summary-time">00:00</span>
+                        </div>
+                        <div class="summary-stat">
+                            <i class="fas fa-star"></i>
+                            <span>Puntos Ganados: </span>
+                            <span id="summary-points">0</span>
+                        </div>
+                    </div>
+                    <div class="performance-chart">
+                        <canvas id="performance-chart"></canvas>
+                    </div>
+                    <div class="summary-actions">
+                        <button id="continue-studying-btn">Continuar Estudiando</button>
+                        <button id="finish-session-btn">Finalizar Sesión</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Estadísticas -->
+        <section id="stats-section" class="hidden-section">
+            <h2>Estadísticas de Aprendizaje</h2>
+            <div class="stats-container">
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Racha Actual</h3>
+                            <p id="current-streak">0 días</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Mejor Racha</h3>
+                            <p id="best-streak">0 días</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Tiempo Total</h3>
+                            <p id="total-study-time">0 horas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Tarjetas Dominadas</h3>
+                            <p id="mastered-cards">0 tarjetas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-charts">
+                    <div class="chart-container">
+                        <h3>Actividad Diaria</h3>
+                        <canvas id="activity-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Distribución de Dificultad</h3>
+                        <canvas id="difficulty-chart"></canvas>
+                    </div>
+                </div>
+                <div class="stats-details">
+                    <h3>Rendimiento por Mazo</h3>
+                    <div class="deck-stats-list" id="deck-stats-container">
+                        <!-- Las estadísticas por mazo se cargarán aquí -->
+                    </div>
+                </div>
+                <div class="achievements">
+                    <h3>Logros y Badges</h3>
+                    <div class="achievements-grid" id="achievements-container">
+                        <!-- Los logros se cargarán dinámicamente aquí -->
+                    </div>
+                    <div class="badges-section">
+                        <h4>Tus Badges</h4>
+                        <div class="badges-grid" id="badges-container">
+                            <!-- Los badges se cargarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Comunidad -->
+        <section id="community-section" class="hidden-section">
+            <h2>Comunidad</h2>
+            <div class="community-container">
+                <div class="community-tabs">
+                    <button class="community-tab active" id="explore-tab">Explorar</button>
+                    <button class="community-tab" id="shared-tab">Compartidos Conmigo</button>
+                    <button class="community-tab" id="groups-tab">Mis Grupos</button>
+                    <button class="community-tab" id="leaderboard-tab">Clasificación</button>
+                </div>
+                <div class="community-content">
+                    <!-- Pestaña de Explorar -->
+                    <div class="tab-content active" id="explore-content">
+                        <div class="search-filter">
+                            <input type="text" id="community-search" placeholder="Buscar mazos...">
+                            <select id="category-filter">
+                                <option value="all">Todas las categorías</option>
+                                <option value="languages">Idiomas</option>
+                                <option value="science">Ciencias</option>
+                                <option value="math">Matemáticas</option>
+                                <option value="history">Historia</option>
+                                <option value="arts">Arte</option>
+                                <option value="technology">Tecnología</option>
+                            </select>
+                            <button id="community-search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="community-decks" id="community-decks-container">
+                            <!-- Los mazos de la comunidad se cargarán aquí -->
+                        </div>
+                    </div>
+                    
+                    <!-- Pestaña de Compartidos Conmigo -->
+                    <div class="tab-content" id="shared-content">
+                        <div class="shared-decks" id="shared-decks-container">
+                            <!-- Los mazos compartidos se cargarán aquí -->
+                        </div>
+                    </div>
+                    
+                    <!-- Pestaña de Mis Grupos -->
+                    <div class="tab-content" id="groups-content">
+                        <div class="groups-controls">
+                            <button id="create-group-btn">Crear Grupo</button>
+                            <button id="join-group-btn">Unirse a Grupo</button>
+                        </div>
+                        <div class="groups-list" id="groups-container">
+                            <!-- Los grupos se cargarán aquí -->
+                        </div>
+                    </div>
+                    
+                    <!-- Pestaña de Clasificación -->
+                    <div class="tab-content" id="leaderboard-content">
+                        <div class="leaderboard-filters">
+                            <select id="leaderboard-period">
+                                <option value="weekly">Semanal</option>
+                                <option value="monthly">Mensual</option>
+                                <option value="alltime">De todos los tiempos</option>
+                            </select>
+                        </div>
+                        <div class="leaderboard" id="leaderboard-container">
+                            <div class="leaderboard-header">
+                                <div class="leaderboard-rank">Rank</div>
+                                <div class="leaderboard-user">Usuario</div>
+                                <div class="leaderboard-points">Puntos</div>
+                                <div class="leaderboard-level">Nivel</div>
+                            </div>
+                            <!-- Los usuarios se cargarán dinámicamente aquí -->
+                        </div>
+                        
+                        <!-- Sección de Competencias -->
+                        <div class="competition">
+                            <div class="competition-header">
+                                <div class="competition-title">Desafío Semanal: Maestro de Vocabulario</div>
+                                <div class="competition-status">En progreso</div>
+                            </div>
+                            <div class="competition-participants">
+                                <!-- Los participantes se cargarán dinámicamente aquí -->
+                            </div>
+                            <div class="competition-progress">
+                                <div class="competition-progress-bar">
+                                    <div class="competition-progress-fill"></div>
+                                </div>
+                                <div class="competition-stats">
+                                    <div>Tu progreso: <span id="user-competition-progress">60%</span></div>
+                                    <div>Tiempo restante: <span id="competition-time-left">3 días</span></div>
+                                </div>
+                            </div>
+                            <div class="competition-actions">
+                                <button class="competition-btn primary">Estudiar Ahora</button>
+                                <button class="competition-btn secondary">Invitar Amigos</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modales -->
+
+        <div class="modal" id="create-group-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Crear Grupo</h2>
+                <form id="create-group-form">
+                    <div class="form-group">
+                        <label for="group-name">Nombre del Grupo</label>
+                        <input type="text" id="group-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="group-description">Descripción</label>
+                        <textarea id="group-description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="group-privacy">Privacidad</label>
+                        <select id="group-privacy">
+                            <option value="public">Público</option>
+                            <option value="private">Privado</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-submit-btn">Crear Grupo</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="join-group-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Unirse a Grupo</h2>
+                <form id="join-group-form">
+                    <div class="form-group">
+                        <label for="group-code">Código del Grupo</label>
+                        <input type="text" id="group-code" required>
+                    </div>
+                    <button type="submit" class="form-submit-btn">Unirse</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Minerva's Wisdom Cards</h2>
+                <p>Aprende de forma inteligente</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navegación</h3>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Mis Mazos</a></li>
+                        <li><a href="#">Crear</a></li>
+                        <li><a href="#">Estudiar</a></li>
+                        <li><a href="#">Estadísticas</a></li>
+                        <li><a href="#">Comunidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Guía de Uso</a></li>
+                        <li><a href="#">Técnicas de Estudio</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="#">Soporte</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Sugerencias</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Minerva's Wisdom Cards. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api-simple.js"></script>
+    <script src="js/app-simple.js"></script>
+    <script src="js/editor-simple.js"></script>
+    <script src="js/study.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/collaboration.js"></script>
+</body>
+</html>

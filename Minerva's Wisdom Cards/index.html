@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minerva's Wisdom Cards</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <h1>Minerva's Wisdom Cards</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" id="nav-home">Inicio</a></li>
+                    <li><a href="#" id="nav-create">Crear</a></li>
+                    <li><a href="#" id="nav-study">Estudiar</a></li>
+                    <li><a href="#" id="nav-analytics">Análisis</a></li>
+                    <li><a href="#" id="nav-collaborate">Colaborar</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <span class="username">Usuario</span>
+                <div class="avatar">👤</div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Página de inicio -->
+            <section id="home-section" class="active-section">
+                <div class="welcome-banner">
+                    <h2>Bienvenido a Minerva's Wisdom Cards</h2>
+                    <p>Tu plataforma de aprendizaje con tarjetas inteligentes</p>
+                    <button class="btn primary-btn" id="get-started-btn">Comenzar</button>
+                </div>
+                
+                <div class="features-overview">
+                    <div class="feature-card">
+                        <i class="fas fa-edit feature-icon"></i>
+                        <h3>Editor Multimedia</h3>
+                        <p>Crea tarjetas interactivas con texto, imágenes, audio y video</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-brain feature-icon"></i>
+                        <h3>Repetición Espaciada</h3>
+                        <p>Algoritmo adaptativo basado en tu curva de aprendizaje</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-trophy feature-icon"></i>
+                        <h3>Gamificación</h3>
+                        <p>Gana puntos, logros y compite con otros usuarios</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <h3>Analytics</h3>
+                        <p>Visualiza tu progreso y áreas de mejora</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users feature-icon"></i>
+                        <h3>Colaboración</h3>
+                        <p>Crea y estudia en grupo con sincronización en tiempo real</p>
+                    </div>
+                </div>
+                
+                <div class="recent-decks">
+                    <h3>Tus mazos recientes</h3>
+                    <div class="deck-list">
+                        <p class="empty-state">No tienes mazos creados. ¡Comienza a crear uno!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de creación de tarjetas -->
+            <section id="create-section" class="section">
+                <div class="section-header">
+                    <h2>Editor de Tarjetas</h2>
+                    <div class="deck-controls">
+                        <input type="text" id="deck-title" placeholder="Título del mazo">
+                        <button class="btn" id="save-deck-btn">Guardar Mazo</button>
+                    </div>
+                </div>
+                
+                <div class="card-editor">
+                    <div class="card-preview">
+                        <div class="card-front active-side">
+                            <div class="card-content" id="front-content" contenteditable="true">
+                                <p>Frente de la tarjeta (haz clic para editar)</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-content" id="back-content" contenteditable="true">
+                                <p>Reverso de la tarjeta (haz clic para editar)</p>
+                            </div>
+                        </div>
+                        <div class="card-flip-controls">
+                            <button class="btn" id="flip-card-btn">Voltear Tarjeta</button>
+                        </div>
+                    </div>
+                    
+                    <div class="editor-tools">
+                        <div class="tool-section">
+                            <h4>Herramientas</h4>
+                            <div class="tool-buttons">
+                                <button class="tool-btn" id="text-tool"><i class="fas fa-font"></i> Texto</button>
+                                <button class="tool-btn" id="image-tool"><i class="fas fa-image"></i> Imagen</button>
+                                <button class="tool-btn" id="audio-tool"><i class="fas fa-volume-up"></i> Audio</button>
+                                <button class="tool-btn" id="video-tool"><i class="fas fa-video"></i> Video</button>
+                            </div>
+                        </div>
+                        
+                        <div class="media-library">
+                            <h4>Biblioteca de Medios</h4>
+                            <div class="upload-area">
+                                <p>Arrastra archivos aquí o</p>
+                                <button class="btn" id="upload-btn">Seleccionar Archivos</button>
+                                <input type="file" id="file-upload" multiple style="display: none;">
+                            </div>
+                            <div class="media-items">
+                                <!-- Los elementos multimedia se cargarán aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cards-list">
+                    <h4>Tarjetas en este mazo</h4>
+                    <div class="card-thumbnails">
+                        <div class="card-thumb active">
+                            <span>1</span>
+                        </div>
+                        <button class="btn" id="add-card-btn"><i class="fas fa-plus"></i> Añadir Tarjeta</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de estudio -->
+            <section id="study-section" class="section">
+                <div class="section-header">
+                    <h2>Estudiar</h2>
+                    <div class="study-controls">
+                        <select id="deck-select">
+                            <option value="">Selecciona un mazo</option>
+                        </select>
+                        <button class="btn primary-btn" id="start-study-btn">Comenzar Estudio</button>
+                    </div>
+                </div>
+                
+                <div class="study-area">
+                    <div class="study-card">
+                        <div class="card-front active-side">
+                            <div class="card-content">
+                                <p>Selecciona un mazo para comenzar a estudiar</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-content">
+                                <!-- Contenido del reverso -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="study-controls">
+                        <button class="btn" id="show-answer-btn">Mostrar Respuesta</button>
+                        <div class="rating-buttons" style="display: none;">
+                            <button class="rating-btn" data-rating="1">Difícil</button>
+                            <button class="rating-btn" data-rating="2">Medio</button>
+                            <button class="rating-btn" data-rating="3">Fácil</button>
+                            <button class="rating-btn" data-rating="4">Muy Fácil</button>
+                        </div>
+                    </div>
+                    
+                    <div class="study-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span>0/0 tarjetas</span>
+                            <span>Tiempo: 00:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deck-list-section">
+                    <h3>Tus Mazos de Estudio</h3>
+                    <div class="deck-grid">
+                        <!-- Los mazos se cargarán aquí -->
+                        <p class="empty-state">No tienes mazos creados. ¡Comienza a crear uno!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de análisis -->
+            <section id="analytics-section" class="section">
+                <div class="section-header">
+                    <h2>Análisis de Aprendizaje</h2>
+                    <div class="analytics-filters">
+                        <select id="time-period">
+                            <option value="week">Última semana</option>
+                            <option value="month">Último mes</option>
+                            <option value="year">Último año</option>
+                        </select>
+                        <select id="deck-filter">
+                            <option value="all">Todos los mazos</option>
+                        </select>
+                        <button id="export-analytics" class="btn"><i class="fas fa-download"></i> Exportar Datos</button>
+                    </div>
+                </div>
+                
+                <div class="analytics-dashboard">
+                    <div class="analytics-card summary-card">
+                        <h3>Resumen de Actividad</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-value">0</span>
+                                <span class="stat-label">Tarjetas Estudiadas</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">0h</span>
+                                <span class="stat-label">Tiempo de Estudio</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">0</span>
+                                <span class="stat-label">Días Consecutivos</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">0%</span>
+                                <span class="stat-label">Tasa de Retención</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Progreso de Aprendizaje</h3>
+                        <div class="chart-container">
+                            <canvas id="learning-progress-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Distribución de Dificultad</h3>
+                        <div class="chart-container">
+                            <canvas id="difficulty-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Tiempo de Estudio por Día</h3>
+                        <div class="chart-container">
+                            <canvas id="study-time-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card full-width">
+                        <h3>Curva de Retención</h3>
+                        <div class="chart-container">
+                            <canvas id="retention-curve-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Distribución de Tiempo</h3>
+                        <div class="chart-container">
+                            <canvas id="time-distribution-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Áreas de Dificultad</h3>
+                        <div class="chart-container">
+                            <canvas id="difficulty-areas-chart"></canvas>
+                        </div>
+                        <div class="difficulty-tags" id="difficulty-tags-container">
+                            <!-- Las etiquetas de dificultad se cargarán aquí -->
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Progreso Temporal</h3>
+                        <div class="chart-container">
+                            <canvas id="temporal-progress-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-details">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="performance">Rendimiento</button>
+                        <button class="tab-btn" data-tab="cards">Tarjetas</button>
+                        <button class="tab-btn" data-tab="sessions">Sesiones</button>
+                        <button class="tab-btn" data-tab="recommendations">Recomendaciones</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="performance-tab">
+                        <div class="performance-details">
+                            <h3>Detalles de Rendimiento</h3>
+                            <table class="performance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Mazo</th>
+                                        <th>Tarjetas</th>
+                                        <th>Tasa de Acierto</th>
+                                        <th>Tiempo Promedio</th>
+                                        <th>Última Sesión</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Los datos se cargarán aquí -->
+                                    <tr>
+                                        <td colspan="5" class="empty-state">No hay datos disponibles</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="cards-tab">
+                        <div class="cards-analytics">
+                            <h3>Análisis de Tarjetas</h3>
+                            <div class="cards-filter">
+                                <select id="cards-difficulty-filter">
+                                    <option value="all">Todas las dificultades</option>
+                                    <option value="very-hard">Muy Difícil</option>
+                                    <option value="hard">Difícil</option>
+                                    <option value="medium">Medio</option>
+                                    <option value="easy">Fácil</option>
+                                    <option value="very-easy">Muy Fácil</option>
+                                </select>
+                                <input type="text" id="cards-search" placeholder="Buscar tarjetas...">
+                            </div>
+                            <table class="cards-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tarjeta</th>
+                                        <th>Mazo</th>
+                                        <th>Dificultad</th>
+                                        <th>Revisiones</th>
+                                        <th>Última Revisión</th>
+                                        <th>Próxima Revisión</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Los datos se cargarán aquí -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="sessions-tab">
+                        <div class="sessions-analytics">
+                            <h3>Historial de Sesiones</h3>
+                            <table class="sessions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Mazo</th>
+                                        <th>Tarjetas</th>
+                                        <th>Tiempo</th>
+                                        <th>Tasa de Acierto</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Los datos se cargarán aquí -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="recommendations-tab">
+                        <div class="recommendations">
+                            <h3>Recomendaciones Personalizadas</h3>
+                            <div class="recommendations-container" id="recommendations-container">
+                                <!-- Las recomendaciones se cargarán aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de colaboración -->
+            <section id="collaborate-section" class="section">
+                <div class="section-header">
+                    <h2>Colaboración</h2>
+                    <div class="collaboration-controls">
+                        <button class="btn primary-btn" id="create-group-btn">Crear Grupo</button>
+                        <button class="btn" id="join-group-btn">Unirse a Grupo</button>
+                    </div>
+                </div>
+                
+                <div class="groups-section">
+                    <h3>Tus Grupos</h3>
+                    <div class="groups-grid">
+                        <!-- Los grupos se cargarán aquí -->
+                        <p class="empty-state">No perteneces a ningún grupo. ¡Crea uno o únete a un grupo existente!</p>
+                    </div>
+                </div>
+                
+                <div class="shared-decks-section">
+                    <h3>Mazos Compartidos</h3>
+                    <div class="shared-decks-grid">
+                        <!-- Los mazos compartidos se cargarán aquí -->
+                        <p class="empty-state">No hay mazos compartidos disponibles</p>
+                    </div>
+                </div>
+                
+                <div class="collaboration-modal" id="create-group-modal" style="display: none;">
+                    <div class="modal-content">
+                        <h3>Crear Nuevo Grupo</h3>
+                        <form id="create-group-form">
+                            <div class="form-group">
+                                <label for="group-name">Nombre del Grupo</label>
+                                <input type="text" id="group-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="group-description">Descripción</label>
+                                <textarea id="group-description"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Privacidad</label>
+                                <div class="radio-group">
+                                    <label>
+                                        <input type="radio" name="privacy" value="public" checked>
+                                        Público (cualquiera puede unirse)
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="privacy" value="private">
+                                        Privado (solo por invitación)
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn" id="cancel-create-group">Cancelar</button>
+                                <button type="submit" class="btn primary-btn">Crear Grupo</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="collaboration-modal" id="join-group-modal" style="display: none;">
+                    <div class="modal-content">
+                        <h3>Unirse a un Grupo</h3>
+                        <div class="search-group">
+                            <input type="text" id="group-search" placeholder="Buscar grupos...">
+                            <button class="btn" id="search-group-btn">Buscar</button>
+                        </div>
+                        <div class="search-results">
+                            <!-- Los resultados de búsqueda se cargarán aquí -->
+                            <p class="empty-state">Busca grupos para unirte</p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn" id="cancel-join-group">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Minerva's Wisdom Cards. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- Modales y componentes adicionales -->
+    <div class="modal" id="login-modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Iniciar Sesión</h3>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn" id="switch-to-register">Registrarse</button>
+                    <button type="submit" class="btn primary-btn">Iniciar Sesión</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="register-modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Registrarse</h3>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="new-username">Usuario</label>
+                    <input type="text" id="new-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">Contraseña</label>
+                    <input type="password" id="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirmar Contraseña</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn" id="switch-to-login">Iniciar Sesión</button>
+                    <button type="submit" class="btn primary-btn">Registrarse</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="notification-toast" style="display: none;">
+        <div class="toast-content">
+            <span class="toast-message">Notificación</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/study.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/collaboration.js"></script>
+</body>
+</html>
